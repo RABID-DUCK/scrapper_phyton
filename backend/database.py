@@ -21,8 +21,9 @@ def get_db():
 def upsert_car(db, car_data):
     db_car = db.query(Car).filter(Car.url == car_data['url']).first()
     if db_car:
-        for key, value in car_data.items():
-            setattr(db_car, key, value)
+        if car_data['price'] > 0:
+            for key, value in car_data.items():
+                setattr(db_car, key, value)
     else:
         db_car = Car(**car_data)
         db.add(db_car)

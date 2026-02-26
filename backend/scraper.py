@@ -58,8 +58,12 @@ async def scrape_cars():
                     lines = [l.strip() for l in text_content.split('\n') if l.strip()]
                     full_name = lines[0] if lines else "Car"
 
-                    price_match = re.search(r'(\d+\.?\d*)\s*万円', text_content)
-                    price_val = float(price_match.group(1)) if price_match else 0.0
+                    price_match = re.search(r'([\d,.]+)\s*万円', text_content)
+                    if price_match:
+                        raw_price = price_match.group(1).replace(',', '')
+                        price_val = float(raw_price)
+                    else:
+                        price_val = 0.0
 
                     year_match = re.search(r'(20\d{2}|19\d{2})', text_content)
                     year = int(year_match.group(1)) if year_match else 2023
